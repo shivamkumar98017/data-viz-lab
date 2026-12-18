@@ -21,6 +21,8 @@
 
 ---
 
+> **Note:** Some concepts that are intentionally not covered in this repository are explained in detail in the related repositories of this learning series (Python, NumPy, Pandas EDA, Feature Engineering). Refer to those repositories so you don’t have to re-learn the same topics.
+
 ## Overview
 
 This repository is a practical notebook-based workspace for learning how to prepare customer data for analysis. The current notebook uses a small, illustrative customer dataset with inconsistent names, email addresses, phone-number formatting, missing values, addresses, and customer categories.
