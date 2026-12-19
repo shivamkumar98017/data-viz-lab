@@ -9,45 +9,68 @@
 </p>
 
 <p align="center">
-  <strong>Hands-on practice in customer-data cleaning, text standardisation, and introductory data analysis.</strong>
+  <strong>Hands-on practice in data preparation, Pandas grouping, aggregation, and foundational data-analysis concepts.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Pandas-Data%20Cleaning-150458?logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white" alt="Pandas">
   <img src="https://img.shields.io/badge/NumPy-Numerical%20Tools-013243?logo=numpy&logoColor=white" alt="NumPy">
   <img src="https://img.shields.io/badge/Notebook-Google%20Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Google Colab">
 </p>
 
 ---
 
-> **Note:** Some concepts that are intentionally not covered in this repository are explained in detail in the related repositories of this learning series (Python, NumPy, Pandas EDA, Feature Engineering). Refer to those repositories so you don’t have to re-learn the same topics.
+> **Note:** This repository is part of a broader learning series. Some Python, NumPy, and Pandas fundamentals are covered in the related repositories, so this lab focuses on applying those concepts rather than repeating the same material.
 
 ## Overview
 
-This repository is a practical notebook-based workspace for learning how to prepare customer data for analysis. The current notebook uses a small, illustrative customer dataset with inconsistent names, email addresses, phone-number formatting, missing values, addresses, and customer categories.
+Data Viz Lab is a notebook-based workspace for practising data preparation and analysis with Python and Pandas. The notebooks use small, illustrative datasets to explore customer records, grouped summaries, and descriptive statistics.
 
-The focus is on turning untidy fields into more consistent, analysis-ready columns using Python and Pandas.
+The repository also introduces the purpose of data visualisation and common chart types. The current notebooks focus mainly on data preparation and tabular analysis; chart-building exercises can be added as the lab progresses.
 
-## Notebook
+## Notebooks
 
 | Notebook | Focus |
 |:--|:--|
-| [01_Customer_Data_Cleaning_and_Analytic.ipynb](./01_Customer_Data_Cleaning_and_Analytic.ipynb) | Customer-data inspection, text cleaning, field extraction, and filtering |
+| [01_Customer_Data_Cleaning_and_Analytic.ipynb](./01_Customer_Data_Cleaning_and_Analytic.ipynb) | Data types and visualisation fundamentals, customer-data inspection, text cleaning, field extraction, and filtering |
+| [02_Pandas_GroupBy_and_Aggregation.ipynb](./02_Pandas_GroupBy_and_Aggregation.ipynb) | Grouping records, calculating summary statistics, handling missing values in counts, multi-column grouping, and multiple aggregations |
 
 ## What You'll Practise
 
-- Understanding rows, columns, features, and common data types
-- Creating a Pandas DataFrame from structured records
-- Removing leading/trailing whitespace and standardising names
+### 1. Data Concepts and Customer Data Preparation
+
+- Understanding datasets, features, records, and common data types
+- Recognising numerical, categorical, date/time, and text data
+- Understanding why data visualisation is useful
+- Learning common chart purposes: line charts for trends, bar charts for comparisons, pie charts for contribution, and scatter plots for relationships
+- Creating and inspecting Pandas DataFrames
+- Removing unnecessary whitespace and standardising customer names
 - Normalising phone-number strings by removing separators
 - Extracting six-digit PIN codes from address text with regular expressions
 - Extracting email usernames and domains
 - Filtering records by email domain
-- Checking whether text values contain a target city, regardless of letter case
-- Applying string operations to selected columns
+- Checking text values without case sensitivity
 
-## Example Data-Cleaning Workflow
+### 2. Pandas GroupBy and Aggregation
+
+- Creating groups with `groupby()`
+- Understanding and iterating over grouped data
+- Calculating group-wise averages with `mean()`
+- Summarising salary and marks by department, branch, or city
+- Calculating totals, counts, minimums, maximums, and medians
+- Understanding the difference between `count()` and `size()`, including how missing values affect counts
+- Counting unique values with `nunique()`
+- Grouping by multiple columns, such as department and gender
+- Resetting grouped indexes with `reset_index()`
+- Performing multiple calculations with `agg()`
+- Applying different aggregation functions to different columns
+- Using named aggregation to create readable output column names
+- Generating descriptive summaries with `describe()`
+
+## Example Workflows
+
+### Clean customer data
 
 ```python
 # Standardise customer names
@@ -66,6 +89,26 @@ df["Username"] = df["Email"].str.extract(r"^([^@]+)@")
 df["Email_Domain"] = df["Email"].str.extract(r"@(.+)$")
 ```
 
+### Group and aggregate data
+
+```python
+# Average salary for each department
+df.groupby("Department")["Salary"].mean()
+
+# Multiple summary statistics for each department
+df.groupby("Department")["Salary"].agg(
+    ["mean", "min", "max", "sum", "count"]
+).reset_index()
+
+# Different aggregations for different columns
+df.groupby("Branch").agg(
+    Average_Marks=("Marks", "mean"),
+    Highest_Marks=("Marks", "max"),
+    Average_Attendance=("Attendance", "mean"),
+    Total_Students=("Student", "count")
+).reset_index()
+```
+
 ## Getting Started
 
 ### 1. Clone the repository
@@ -75,9 +118,9 @@ git clone https://github.com/shivamkumar98017/data-viz-lab.git
 cd data-viz-lab
 ```
 
-### 2. Open the notebook
+### 2. Open a notebook
 
-Open `01_Customer_Data_Cleaning_and_Analytic.ipynb` in Google Colab or Jupyter Notebook. The notebook is designed for a Python 3 environment.
+Open either notebook in Google Colab or Jupyter Notebook. Run the cells in order and inspect the outputs as you work through each example.
 
 ### 3. Install the core libraries (if needed)
 
@@ -85,23 +128,20 @@ Open `01_Customer_Data_Cleaning_and_Analytic.ipynb` in Google Colab or Jupyter N
 pip install pandas numpy
 ```
 
-### 4. Run and experiment
+### 4. Practise
 
-Run the cells in order, inspect the DataFrame after each transformation, and try variations of the sample values. Pay particular attention to how missing values behave during string extraction and filtering.
+Experiment with the sample records, change grouping columns, compare aggregation functions, and observe how the results change. Try applying the same operations to a dataset of your own.
 
-## Suggested Next Improvements
+## Tools and Technologies
 
-- Add before-and-after data-quality checks
-- Add explicit missing-value and duplicate analysis
-- Add summary tables and documented analytical questions
-- Add visualisations with Matplotlib or Seaborn when the dataset supports them
-- Add a larger, documented dataset and a reproducible analysis
-
-These are potential extensions, not claims about features already implemented in the current notebook.
+- **Python** — core programming language
+- **Pandas** — data manipulation, grouping, and aggregation
+- **NumPy** — numerical computing
+- **Jupyter Notebook / Google Colab** — interactive notebook environment
 
 ## Related Projects
 
-- [Pandas EDA Practice](https://github.com/shivamkumar98017/Pandas-EDA-Practice) — broader Pandas practice and an EDA case study
+- [Pandas EDA Practice](https://github.com/shivamkumar98017/Pandas-EDA-Practice) — Pandas practice and exploratory data analysis
 - [NumPy Playground](https://github.com/shivamkumar98017/numpy-playground) — numerical computing fundamentals
 - [Feature Engineering](https://github.com/shivamkumar98017/Feature-Engineering) — derived features and statistical preparation
 
