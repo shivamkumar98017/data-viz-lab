@@ -287,6 +287,23 @@ Start with Notebook 01, then continue to Notebooks 02 and 03. Run cells in seque
 - [NumPy Playground](https://github.com/shivamkumar98017/numpy-playground) — numerical computing practice
 - [Feature Engineering](https://github.com/shivamkumar98017/Feature-Engineering) — feature creation and data preparation exercises
 
+## What I Practised & Learned
+
+The notebooks apply Pandas to customer records and grouped business-style datasets. They demonstrate practice with:
+
+- Inspecting DataFrames and understanding rows, columns, features, records, and data types.
+- Cleaning names and phone-number text with Pandas string methods.
+- Extracting PIN codes from address text and email usernames/domains with regular expressions.
+- Filtering records by text patterns and email domains, including case-insensitive searches.
+- Creating groups with `groupby()` and iterating through grouped records.
+- Comparing `count()` with `size`, including how missing values affect counts.
+- Grouping by multiple columns and applying `mean()`, `sum()`, `min()`, `max()`, and `count()`.
+- Building readable summaries with `agg()`, named aggregation, `describe()`, and `reset_index()`.
+- Applying grouped analysis to student performance, department salaries, retail sales, restaurant ratings, hospital billing, and salesperson performance.
+- Understanding the purpose of common chart types, including line, bar, pie, and scatter plots.
+
+The current notebooks introduce visualisation concepts; they do not yet contain a dedicated chart-building module.
+
 ## Author
 
 <p align="center">
