@@ -287,6 +287,18 @@ Start with Notebook 01, then continue to Notebooks 02 and 03. Run cells in seque
 - [NumPy Playground](https://github.com/shivamkumar98017/numpy-playground) — numerical computing practice
 - [Feature Engineering](https://github.com/shivamkumar98017/Feature-Engineering) — feature creation and data preparation exercises
 
+## Learning Map
+
+```mermaid
+flowchart TD
+ A["Data Concepts"] --> B["Customer Data Inspection"]
+ B --> C["Text Cleaning & Regex"]
+ C --> D["GroupBy Fundamentals"]
+ D --> E["Aggregation & Multi-Column Groups"]
+ E --> F["Applied Analysis"]
+ F --> G["Visualisation Concepts"]
+```
+
 ## What I Practised & Learned
 
 The notebooks apply Pandas to customer records and grouped business-style datasets. They demonstrate practice with:
