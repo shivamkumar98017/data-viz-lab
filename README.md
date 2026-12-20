@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Hands-on practice in data preparation, Pandas grouping, aggregation, and foundational data-analysis concepts.</strong>
+  <strong>Hands-on practice in data preparation, Pandas GroupBy, named aggregation, and practical analysis of student, sales, restaurant, and healthcare datasets.</strong>
 </p>
 
 <p align="center">
@@ -27,14 +27,15 @@
 
 Data Viz Lab is a notebook-based workspace for practising data preparation and analysis with Python and Pandas. The notebooks use small, illustrative datasets to explore customer records, grouped summaries, and descriptive statistics.
 
-The repository also introduces the purpose of data visualisation and common chart types. The current notebooks focus mainly on data preparation and tabular analysis; chart-building exercises can be added as the lab progresses.
+The repository also introduces the purpose of data visualisation and common chart types. Its notebooks build from customer-data cleaning into Pandas grouping and aggregation, using practical, scenario-based exercises across multiple domains.
 
 ## Notebooks
 
 | Notebook | Focus |
 |:--|:--|
 | [01_Customer_Data_Cleaning_and_Analytic.ipynb](./01_Customer_Data_Cleaning_and_Analytic.ipynb) | Data types and visualisation fundamentals, customer-data inspection, text cleaning, field extraction, and filtering |
-| [02_Pandas_GroupBy_and_Aggregation.ipynb](./02_Pandas_GroupBy_and_Aggregation.ipynb) | Grouping records, calculating summary statistics, handling missing values in counts, multi-column grouping, and multiple aggregations |
+| [02_Pandas_GroupBy_and_Aggregation_0.1.ipynb](./02_Pandas_GroupBy_and_Aggregation_0.1.ipynb) | Core GroupBy concepts, grouped summaries, aggregation functions, multi-column grouping, and named aggregation |
+| [03_Pandas_GroupBy_and_Aggregation_0_2.ipynb](./03_Pandas_GroupBy_and_Aggregation_0_2.ipynb) | Applied GroupBy practice using student performance, city/category sales, restaurant ratings, hospital billing, and monthly salesperson sales datasets |
 
 ## What You'll Practise
 
@@ -67,6 +68,15 @@ The repository also introduces the purpose of data visualisation and common char
 - Applying different aggregation functions to different columns
 - Using named aggregation to create readable output column names
 - Generating descriptive summaries with `describe()`
+
+### 3. Applied GroupBy and Aggregation Practice
+
+- Build branch-wise student reports with total students, average marks, attendance, and study hours
+- Compare student performance by branch and gender
+- Analyse city-wise sales, average order values, product-category revenue, and quantities sold
+- Compare restaurant ratings across cities
+- Summarise patient counts, total bills, and average bills by hospital department
+- Analyse monthly salesperson performance and compare sales across periods
 
 ## Example Workflows
 
