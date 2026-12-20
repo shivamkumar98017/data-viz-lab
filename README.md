@@ -1,92 +1,183 @@
 # Data Viz Lab
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="72">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="64">
   &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" width="72">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" width="64">
   &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" width="72">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" width="64">
 </p>
 
 <p align="center">
-  <strong>Hands-on practice in data preparation, Pandas GroupBy, named aggregation, and practical analysis of student, sales, restaurant, and healthcare datasets.</strong>
+  <strong>A hands-on Python and Pandas workspace for data preparation, grouping, aggregation, and practical data analysis.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white" alt="Pandas">
-  <img src="https://img.shields.io/badge/NumPy-Numerical%20Tools-013243?logo=numpy&logoColor=white" alt="NumPy">
-  <img src="https://img.shields.io/badge/Notebook-Google%20Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Google Colab">
+  <img src="https://img.shields.io/badge/NumPy-Scientific%20Python-013243?logo=numpy&logoColor=white" alt="NumPy">
+  <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
+  <img src="https://img.shields.io/badge/Google%20Colab-Compatible-F9AB00?logo=googlecolab&logoColor=white" alt="Google Colab">
 </p>
 
 ---
 
-> **Note:** This repository is part of a broader learning series. Some Python, NumPy, and Pandas fundamentals are covered in the related repositories, so this lab focuses on applying those concepts rather than repeating the same material.
-
 ## Overview
 
-Data Viz Lab is a notebook-based workspace for practising data preparation and analysis with Python and Pandas. The notebooks use small, illustrative datasets to explore customer records, grouped summaries, and descriptive statistics.
+**Data Viz Lab** is a practical notebook-based repository focused on preparing, exploring, grouping, and summarising data with Python and Pandas.
 
-The repository also introduces the purpose of data visualisation and common chart types. Its notebooks build from customer-data cleaning into Pandas grouping and aggregation, using practical, scenario-based exercises across multiple domains.
+The repository follows a progressive sequence:
 
-## Notebooks
+1. Understand basic data concepts and the role of data visualisation.
+2. Clean and standardise customer information using Pandas string operations and regular expressions.
+3. Learn how `groupby()` divides records into groups and how aggregation functions summarise those groups.
+4. Apply grouped analysis to student performance, employee salaries, sales, restaurant ratings, hospital billing, and salesperson performance.
 
-| Notebook | Focus |
-|:--|:--|
-| [01_Customer_Data_Cleaning_and_Analytic.ipynb](./01_Customer_Data_Cleaning_and_Analytic.ipynb) | Data types and visualisation fundamentals, customer-data inspection, text cleaning, field extraction, and filtering |
-| [02_Pandas_GroupBy_and_Aggregation_0.1.ipynb](./02_Pandas_GroupBy_and_Aggregation_0.1.ipynb) | Core GroupBy concepts, grouped summaries, aggregation functions, multi-column grouping, and named aggregation |
-| [03_Pandas_GroupBy_and_Aggregation_0_2.ipynb](./03_Pandas_GroupBy_and_Aggregation_0_2.ipynb) | Applied GroupBy practice using student performance, city/category sales, restaurant ratings, hospital billing, and monthly salesperson sales datasets |
+The notebooks use small, self-contained example datasets so that each operation and its output can be inspected easily.
 
-## What You'll Practise
+> **Repository scope:** The current notebooks cover data concepts, customer-data cleaning, GroupBy, and aggregation. Chart types are introduced conceptually in Notebook 01; dedicated chart-building and plotting exercises can be added in a future update.
 
-### 1. Data Concepts and Customer Data Preparation
+## Repository Contents
 
-- Understanding datasets, features, records, and common data types
-- Recognising numerical, categorical, date/time, and text data
-- Understanding why data visualisation is useful
-- Learning common chart purposes: line charts for trends, bar charts for comparisons, pie charts for contribution, and scatter plots for relationships
-- Creating and inspecting Pandas DataFrames
-- Removing unnecessary whitespace and standardising customer names
-- Normalising phone-number strings by removing separators
-- Extracting six-digit PIN codes from address text with regular expressions
+| # | Notebook | Main focus |
+|:--:|:--|:--|
+| 01 | [Customer Data Cleaning and Analytics](./01_Customer_Data_Cleaning_and_Analytic.ipynb) | Data concepts, visualisation purpose, customer-data inspection, text standardisation, phone cleanup, PIN extraction, email parsing, and filtering |
+| 02 | [Pandas GroupBy and Aggregation — 0.1](./02_Pandas_GroupBy_and_Aggregation_0.1.ipynb) | GroupBy fundamentals, iteration over groups, employee salary summaries, missing-value count behaviour, multi-column grouping, and multiple aggregations |
+| 03 | [Pandas GroupBy and Aggregation — 0.2](./03_Pandas_GroupBy_and_Aggregation_0_2.ipynb) | Applied grouped analysis across student, retail sales, restaurant, healthcare, and salesperson datasets |
+
+## Learning Roadmap
+
+### 01 — Customer Data Cleaning and Analytics
+
+This notebook introduces foundational data terminology and demonstrates practical data preparation with a customer dataset.
+
+**Concepts covered**
+- Dataset, features (columns), and records (rows)
+- Numerical, categorical, date/time, and text data
+- Why data visualisation helps identify patterns and trends
+- Common chart purposes:
+  - Line chart — trends over time
+  - Bar chart — category comparisons
+  - Pie chart — contribution or proportions
+  - Scatter plot — relationships between variables
+
+**Pandas practice**
+- Creating a DataFrame from a Python dictionary
+- Inspecting customer records
+- Cleaning names with `str.strip()` and `str.title()`
+- Standardising phone numbers by removing hyphens, spaces, and underscores
+- Extracting six-digit PIN codes from address strings with `str.extract()` and a regular expression
 - Extracting email usernames and domains
-- Filtering records by email domain
-- Checking text values without case sensitivity
+- Filtering customers by email domain
+- Applying string operations to selected columns
+- Searching text with `str.contains()`, including case-insensitive matching
+- Working with missing values in text columns
 
-### 2. Pandas GroupBy and Aggregation
+### 02 — Pandas GroupBy and Aggregation (0.1)
 
-- Creating groups with `groupby()`
-- Understanding and iterating over grouped data
-- Calculating group-wise averages with `mean()`
-- Summarising salary and marks by department, branch, or city
-- Calculating totals, counts, minimums, maximums, and medians
-- Understanding the difference between `count()` and `size()`, including how missing values affect counts
-- Counting unique values with `nunique()`
-- Grouping by multiple columns, such as department and gender
-- Resetting grouped indexes with `reset_index()`
-- Performing multiple calculations with `agg()`
-- Applying different aggregation functions to different columns
+This notebook develops the core idea of splitting data into groups and calculating summaries for each group.
+
+**GroupBy fundamentals**
+- Creating grouped objects with `groupby()`
+- Selecting a column from grouped data
+- Calculating average marks by student branch
+- Iterating through groups and inspecting each group's records
+
+**Employee and department analysis**
+- Department-wise average salary
+- Department-wise total salary
+- Counting available salary records
+- Finding minimum and maximum values by department
+
+**Counts and missing values**
+- Comparing `count()` with `size`
+- Understanding that `count()` excludes missing values in the selected column, while `size` counts rows in each group
+
+**Multi-column grouping**
+- Grouping by Department and Gender
+- Calculating group-wise mean, sum, maximum, and count
+- Understanding how changing the order of grouping columns changes the grouping hierarchy
+- Converting grouped results into regular DataFrames with `reset_index()`
+
+**Multiple aggregations**
+- Using `agg()` with functions such as `mean`, `sum`, `count`, `max`, and `min`
+- Producing several summary statistics in one operation
+- Generating descriptive statistics with `describe()`
+- Aggregating multiple columns, including Marks and Attendance
 - Using named aggregation to create readable output column names
-- Generating descriptive summaries with `describe()`
 
-### 3. Applied GroupBy and Aggregation Practice
+### 03 — Pandas GroupBy and Aggregation (0.2)
 
-- Build branch-wise student reports with total students, average marks, attendance, and study hours
-- Compare student performance by branch and gender
-- Analyse city-wise sales, average order values, product-category revenue, and quantities sold
-- Compare restaurant ratings across cities
-- Summarise patient counts, total bills, and average bills by hospital department
-- Analyse monthly salesperson performance and compare sales across periods
+This notebook extends the previous concepts through practical, question-driven exercises using different business and operational scenarios.
 
-## Example Workflows
+**A. Student performance analysis**
+- Average marks by branch
+- Number of students in each branch
+- Highest and lowest marks by branch
+- Average attendance by branch
+- Average study hours by branch
+- Identifying the branch with the highest average study hours
+- Comparing average marks by branch and gender
+- Creating a branch-wise report containing student count, average marks, average attendance, and average study hours
+- Applying rounding to make summary reports easier to read
 
-### Clean customer data
+**B. Retail sales analysis**
+- Total sales by city
+- Average order value by city
+- Total sales by product category
+- Total quantity sold by category
+- Counting category records with `value_counts()`
+- Analysing sales by a combination of city and product category
+
+**C. Restaurant rating analysis**
+- Calculating average restaurant ratings by city
+- Identifying the restaurant with the highest rating
+- Using grouped results to compare locations
+
+**D. Hospital department billing analysis**
+- Counting patients by department
+- Calculating total bill value by department
+- Calculating average bill value by department
+- Building a department-level summary with named aggregation
+
+**E. Monthly salesperson performance**
+- Grouping sales by salesperson and month
+- Comparing monthly sales across salespeople
+- Calculating each salesperson's combined sales
+- Answering specific business questions, such as the highest January seller and an individual's February sales
+
+## Core Pandas Methods Practised
+
+| Method / operation | Purpose |
+|:--|:--|
+| `pd.DataFrame()` | Create tabular data |
+| `groupby()` | Split records into groups |
+| `mean()` | Calculate averages |
+| `sum()` | Calculate totals |
+| `count()` | Count non-missing values |
+| `size` | Count rows, including rows with missing values |
+| `min()` / `max()` | Find minimum and maximum values |
+| `median()` | Calculate the median |
+| `nunique()` | Count distinct values |
+| `value_counts()` | Count occurrences of values |
+| `agg()` | Apply one or more aggregation functions |
+| `describe()` | Generate descriptive statistics |
+| `reset_index()` | Convert grouped index levels into columns |
+| `round()` | Round numeric results |
+| `str.strip()` / `str.title()` | Clean and standardise text |
+| `str.replace()` | Replace unwanted characters |
+| `str.extract()` | Extract text using regular expressions |
+| `str.contains()` | Check whether text contains a pattern |
+
+## Example Code
+
+### Clean customer text and extract email information
 
 ```python
 # Standardise customer names
 df["Name"] = df["Name"].str.strip().str.title()
 
-# Normalise phone-number formatting
+# Remove common separators from phone numbers
 df["Phone"] = (
     df["Phone"]
     .str.replace("-", "", regex=False)
@@ -94,28 +185,39 @@ df["Phone"] = (
     .str.replace("_", "", regex=False)
 )
 
-# Extract email components
+# Extract email username and domain
 df["Username"] = df["Email"].str.extract(r"^([^@]+)@")
 df["Email_Domain"] = df["Email"].str.extract(r"@(.+)$")
 ```
 
-### Group and aggregate data
+### Create a branch-wise student summary
 
 ```python
-# Average salary for each department
-df.groupby("Department")["Salary"].mean()
-
-# Multiple summary statistics for each department
-df.groupby("Department")["Salary"].agg(
-    ["mean", "min", "max", "sum", "count"]
-).reset_index()
-
-# Different aggregations for different columns
-df.groupby("Branch").agg(
+report = df.groupby("Branch").agg(
+    Total_Students=("Student_ID", "count"),
     Average_Marks=("Marks", "mean"),
-    Highest_Marks=("Marks", "max"),
     Average_Attendance=("Attendance", "mean"),
-    Total_Students=("Student", "count")
+    Average_Study_Hours=("Study_Hours", "mean")
+).round(2).reset_index()
+```
+
+### Analyse sales by city and category
+
+```python
+city_category_sales = (
+    df.groupby(["City", "Category"])["Sales"]
+      .sum()
+      .reset_index()
+)
+```
+
+### Summarise hospital billing by department
+
+```python
+department_report = df.groupby("Department").agg(
+    Total_Patients=("Patient_ID", "count"),
+    Total_Bill=("Bill", "sum"),
+    Average_Bill=("Bill", "mean")
 ).reset_index()
 ```
 
@@ -128,32 +230,55 @@ git clone https://github.com/shivamkumar98017/data-viz-lab.git
 cd data-viz-lab
 ```
 
-### 2. Open a notebook
-
-Open either notebook in Google Colab or Jupyter Notebook. Run the cells in order and inspect the outputs as you work through each example.
-
-### 3. Install the core libraries (if needed)
+### 2. Create and activate a virtual environment (optional)
 
 ```bash
-pip install pandas numpy
+python -m venv .venv
 ```
 
-### 4. Practise
+Windows PowerShell:
 
-Experiment with the sample records, change grouping columns, compare aggregation functions, and observe how the results change. Try applying the same operations to a dataset of your own.
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install pandas numpy jupyter
+```
+
+### 4. Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+You can also upload or open the notebooks in [Google Colab](https://colab.research.google.com/).
+
+### 5. Work through the notebooks in order
+
+Start with Notebook 01, then continue to Notebooks 02 and 03. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
 
 ## Tools and Technologies
 
-- **Python** — core programming language
-- **Pandas** — data manipulation, grouping, and aggregation
-- **NumPy** — numerical computing
-- **Jupyter Notebook / Google Colab** — interactive notebook environment
+- **Python** — programming language used for the exercises
+- **Pandas** — DataFrames, text processing, grouping, and aggregation
+- **NumPy** — imported in selected notebooks as part of the Python data-analysis workflow
+- **Jupyter Notebook** — interactive development environment
+- **Google Colab** — cloud-based notebook environment
 
 ## Related Projects
 
 - [Pandas EDA Practice](https://github.com/shivamkumar98017/Pandas-EDA-Practice) — Pandas practice and exploratory data analysis
-- [NumPy Playground](https://github.com/shivamkumar98017/numpy-playground) — numerical computing fundamentals
-- [Feature Engineering](https://github.com/shivamkumar98017/Feature-Engineering) — derived features and statistical preparation
+- [NumPy Playground](https://github.com/shivamkumar98017/numpy-playground) — numerical computing practice
+- [Feature Engineering](https://github.com/shivamkumar98017/Feature-Engineering) — feature creation and data preparation exercises
 
 ## Author
 
@@ -174,6 +299,7 @@ Experiment with the sample records, change grouping columns, compare aggregation
   <a href="https://x.com/shivamk344007">X</a> •
   <a href="mailto:shivamk34442@gmail.com">Email</a>
 </p>
+
 ---
 
 <p align="center"><sub>Built as a hands-on learning project. Feedback and suggestions are welcome.</sub></p>
