@@ -301,11 +301,11 @@ flowchart TD
 
 ## What I Practised & Learned
 
-This repository grew from inspecting customer records into asking questions about grouped data. I practised cleaning names and phone-number text, extracting PIN codes from address strings, and using regular expressions to split email addresses into usernames and domains. That gave me a practical example of how raw text can be turned into structured columns for analysis.
+I started with a customer dataset containing inconsistent names, phone-number formats, missing entries, and mixed-case customer types. I used Pandas string methods to standardise names and phone numbers, and regular expressions to extract six-digit PIN codes and split email addresses into usernames and domains. I then moved into GroupBy exercises using student, department, retail, restaurant, hospital-billing, and salesperson examples.
 
-I then explored how grouping changes the questions I can ask. Using student, department, retail, restaurant, hospital-billing, and salesperson examples, I practised calculating group-level averages, totals, minimums, maximums, and counts. Comparing `count()` with `size()` was especially useful because it showed me that missing values can change what a count actually represents.
+**What I understood:** Text cleaning is often a prerequisite for reliable analysis. Values that look different—such as `regular`, `Regular`, and `REGULAR`—may represent the same category, but a grouping operation will treat them as different strings unless they are standardised. I also compared `count()` with `size()` and saw why missing values matter: `count()` excludes nulls in the selected column, while `size()` counts rows in each group.
 
-The notebooks also introduce when line, bar, pie, and scatter charts are useful. This is currently a foundation in visualisation concepts rather than a completed chart-building project.
+**What challenged me:** Understanding what each grouped result actually counts. A summary can look neat while answering the wrong question if I choose the wrong column or ignore missing values. The notebooks introduce chart purposes—trends, comparisons, contribution, and relationships—but do not yet build a full visualisation workflow. That is a clear next area to practise.
 
 ## Author
 
