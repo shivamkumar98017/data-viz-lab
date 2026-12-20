@@ -37,13 +37,20 @@ The notebooks use small, self-contained example datasets so that each operation 
 
 > **Repository scope:** The current notebooks cover data concepts, customer-data cleaning, GroupBy, and aggregation. Chart types are introduced conceptually in Notebook 01; dedicated chart-building and plotting exercises can be added in a future update.
 
-## Repository Contents
+## Notebooks
 
-| # | Notebook | Main focus |
-|:--:|:--|:--|
-| 01 | [Customer Data Cleaning and Analytics](./01_Customer_Data_Cleaning_and_Analytic.ipynb) | Data concepts, visualisation purpose, customer-data inspection, text standardisation, phone cleanup, PIN extraction, email parsing, and filtering |
-| 02 | [Pandas GroupBy and Aggregation — 0.1](./02_Pandas_GroupBy_and_Aggregation_0.1.ipynb) | GroupBy fundamentals, iteration over groups, employee salary summaries, missing-value count behaviour, multi-column grouping, and multiple aggregations |
-| 03 | [Pandas GroupBy and Aggregation — 0.2](./03_Pandas_GroupBy_and_Aggregation_0_2.ipynb) | Applied grouped analysis across student, retail sales, restaurant, healthcare, and salesperson datasets |
+This repository currently contains **3 Jupyter notebooks**. Open each notebook using the links below.
+
+1. **[01 — Customer Data Cleaning and Analytics](./01_Customer_Data_Cleaning_and_Analytic.ipynb)**  
+   Data types and visualisation fundamentals, customer-data inspection, text cleaning, phone-number cleanup, PIN-code extraction, email username/domain extraction, and filtering.
+
+2. **[02 — Pandas GroupBy and Aggregation (0.1)](./02_Pandas_GroupBy_and_Aggregation_0.1.ipynb)**  
+   Grouping records, iterating through groups, employee and department summaries, count versus size, missing-value behaviour, multi-column grouping, and multiple aggregations.
+
+3. **[03 — Pandas GroupBy and Aggregation (0.2)](./03_Pandas_GroupBy_and_Aggregation_0_2.ipynb)**  
+   Applied analysis of student performance, retail sales, restaurant ratings, hospital billing, and monthly salesperson performance.
+
+All three notebook links above match the files present in the repository root.
 
 ## Learning Roadmap
 
