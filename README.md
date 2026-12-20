@@ -301,20 +301,11 @@ flowchart TD
 
 ## What I Practised & Learned
 
-The notebooks apply Pandas to customer records and grouped business-style datasets. They demonstrate practice with:
+This repository grew from inspecting customer records into asking questions about grouped data. I practised cleaning names and phone-number text, extracting PIN codes from address strings, and using regular expressions to split email addresses into usernames and domains. That gave me a practical example of how raw text can be turned into structured columns for analysis.
 
-- Inspecting DataFrames and understanding rows, columns, features, records, and data types.
-- Cleaning names and phone-number text with Pandas string methods.
-- Extracting PIN codes from address text and email usernames/domains with regular expressions.
-- Filtering records by text patterns and email domains, including case-insensitive searches.
-- Creating groups with `groupby()` and iterating through grouped records.
-- Comparing `count()` with `size`, including how missing values affect counts.
-- Grouping by multiple columns and applying `mean()`, `sum()`, `min()`, `max()`, and `count()`.
-- Building readable summaries with `agg()`, named aggregation, `describe()`, and `reset_index()`.
-- Applying grouped analysis to student performance, department salaries, retail sales, restaurant ratings, hospital billing, and salesperson performance.
-- Understanding the purpose of common chart types, including line, bar, pie, and scatter plots.
+I then explored how grouping changes the questions I can ask. Using student, department, retail, restaurant, hospital-billing, and salesperson examples, I practised calculating group-level averages, totals, minimums, maximums, and counts. Comparing `count()` with `size()` was especially useful because it showed me that missing values can change what a count actually represents.
 
-The current notebooks introduce visualisation concepts; they do not yet contain a dedicated chart-building module.
+The notebooks also introduce when line, bar, pie, and scatter charts are useful. This is currently a foundation in visualisation concepts rather than a completed chart-building project.
 
 ## Author
 
