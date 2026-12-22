@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>A hands-on Python and Pandas workspace for data preparation, grouping, aggregation, and practical data analysis.</strong>
+  <strong>A hands-on Python and Pandas workspace for data preparation, grouping, aggregation, transformation, and practical data analysis.</strong>
 </p>
 
 <p align="center">
@@ -24,22 +24,23 @@
 
 ## Overview
 
-**Data Viz Lab** is a practical notebook-based repository focused on preparing, exploring, grouping, and summarising data with Python and Pandas.
+**Data Viz Lab** is a practical, notebook-based repository focused on preparing, exploring, grouping, summarising, and transforming data with Python and Pandas.
 
-The repository follows a progressive sequence:
+The repository follows a progressive learning path:
 
-1. Understand basic data concepts and the role of data visualisation.
+1. Understand foundational data concepts and the role of data visualisation.
 2. Clean and standardise customer information using Pandas string operations and regular expressions.
 3. Learn how `groupby()` divides records into groups and how aggregation functions summarise those groups.
-4. Apply grouped analysis to student performance, employee salaries, sales, restaurant ratings, hospital billing, and salesperson performance.
+4. Apply grouped analysis to student performance, retail sales, restaurant ratings, hospital billing, and employee data.
+5. Use custom aggregation functions and `transform()` to bring group-level calculations back into the original DataFrame.
 
 The notebooks use small, self-contained example datasets so that each operation and its output can be inspected easily.
 
-> **Repository scope:** The current notebooks cover data concepts, customer-data cleaning, GroupBy, and aggregation. Chart types are introduced conceptually in Notebook 01; dedicated chart-building and plotting exercises can be added in a future update.
+> **Repository scope:** The current notebooks cover data concepts, customer-data cleaning, GroupBy, aggregation, and transformation. Chart types are introduced conceptually in Notebook 01; dedicated chart-building and plotting exercises can be added in a future update.
 
 ## Notebooks
 
-This repository currently contains **3 Jupyter notebooks**. Open each notebook using the links below.
+This repository currently contains **4 Jupyter notebooks**. Open each notebook using the links below.
 
 1. **[01 — Customer Data Cleaning and Analytics](./01_Customer_Data_Cleaning_and_Analytic.ipynb)**  
    Data types and visualisation fundamentals, customer-data inspection, text cleaning, phone-number cleanup, PIN-code extraction, email username/domain extraction, and filtering.
@@ -50,7 +51,10 @@ This repository currently contains **3 Jupyter notebooks**. Open each notebook u
 3. **[03 — Pandas GroupBy and Aggregation (0.2)](./03_Pandas_GroupBy_and_Aggregation_0_2.ipynb)**  
    Applied analysis of student performance, retail sales, restaurant ratings, hospital billing, and monthly salesperson performance.
 
-All three notebook links above match the files present in the repository root.
+4. **[04 — Pandas GroupBy, Aggregation and Transform](./04_Pandas_GroupBy_Aggregation_Transform.ipynb)**  
+   Employee and department analysis, gender-wise salary comparisons, custom aggregation functions, percentage differences, identifying top-performing employees, and using `transform()` to add department-level statistics to original employee records.
+
+All four notebook links above match the files present in the repository root.
 
 ## Learning Roadmap
 
@@ -153,6 +157,38 @@ This notebook extends the previous concepts through practical, question-driven e
 - Calculating each salesperson's combined sales
 - Answering specific business questions, such as the highest January seller and an individual's February sales
 
+### 04 — Pandas GroupBy, Aggregation and Transform
+
+This notebook builds on the earlier GroupBy exercises and focuses on more analytical questions using employee, department, gender, salary, performance, and experience data.
+
+**Department and employee analysis**
+- Calculating average, total, maximum, and minimum salary by department
+- Counting employees in each department
+- Comparing average salary and performance across departments
+- Finding departments with better average work experience
+- Identifying the highest salary and performance scores in each department
+- Using `idxmax()` with `loc[]` to identify the employee who achieved the highest performance in each department
+
+**Gender-wise and multi-column analysis**
+- Counting male and female employees
+- Comparing average salary by gender
+- Comparing salary across Department and Gender combinations
+- Calculating average salary and average performance for each department-gender group
+
+**Aggregation and custom functions**
+- Using named aggregation with `agg()` to create department-level reports
+- Calculating salary differences between the highest- and lowest-paid employees in each department
+- Defining a custom function for percentage difference between maximum and minimum marks
+- Combining multiple summary calculations in a single grouped report
+
+**Group-level calculations with transform**
+- Understanding the difference between a grouped summary and a result aligned with the original rows
+- Adding each employee's department average salary to the original DataFrame
+- Adding total department salary beside every employee record
+- Adding the department's maximum salary to each employee row
+- Calculating each employee's salary difference from the department average
+- Calculating how far each employee's salary is from the department's highest salary
+
 ## Core Pandas Methods Practised
 
 | Method / operation | Purpose |
@@ -168,9 +204,12 @@ This notebook extends the previous concepts through practical, question-driven e
 | `nunique()` | Count distinct values |
 | `value_counts()` | Count occurrences of values |
 | `agg()` | Apply one or more aggregation functions |
+| `transform()` | Return group-level calculations aligned to original rows |
+| `idxmax()` | Return the index of the maximum value |
 | `describe()` | Generate descriptive statistics |
 | `reset_index()` | Convert grouped index levels into columns |
 | `round()` | Round numeric results |
+| `loc[]` | Select rows and columns by label |
 | `str.strip()` / `str.title()` | Clean and standardise text |
 | `str.replace()` | Replace unwanted characters |
 | `str.extract()` | Extract text using regular expressions |
@@ -218,14 +257,26 @@ city_category_sales = (
 )
 ```
 
-### Summarise hospital billing by department
+### Add department-level statistics to employee records
 
 ```python
-department_report = df.groupby("Department").agg(
-    Total_Patients=("Patient_ID", "count"),
-    Total_Bill=("Bill", "sum"),
-    Average_Bill=("Bill", "mean")
-).reset_index()
+# Add each department's average salary to every employee row
+df["Department_Average"] = (
+    df.groupby("Department")["Salary"].transform("mean")
+)
+
+# Compare each employee's salary with the department average
+df["Salary_Difference"] = (
+    df["Salary"] - df["Department_Average"]
+)
+```
+
+### Identify the highest-performing employee in each department
+
+```python
+top_performers = df.loc[
+    df.groupby("Department")["Performance"].idxmax()
+]
 ```
 
 ## Getting Started
@@ -271,12 +322,12 @@ You can also upload or open the notebooks in [Google Colab](https://colab.resear
 
 ### 5. Work through the notebooks in order
 
-Start with Notebook 01, then continue to Notebooks 02 and 03. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
+Start with Notebook 01, then continue through Notebooks 02, 03, and 04. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
 
 ## Tools and Technologies
 
 - **Python** — programming language used for the exercises
-- **Pandas** — DataFrames, text processing, grouping, and aggregation
+- **Pandas** — DataFrames, text processing, grouping, aggregation, and transformation
 - **NumPy** — imported in selected notebooks as part of the Python data-analysis workflow
 - **Jupyter Notebook** — interactive development environment
 - **Google Colab** — cloud-based notebook environment
@@ -295,17 +346,19 @@ flowchart TD
  B --> C["Text Cleaning & Regex"]
  C --> D["GroupBy Fundamentals"]
  D --> E["Aggregation & Multi-Column Groups"]
- E --> F["Applied Analysis"]
- F --> G["Visualisation Concepts"]
+ E --> F["Applied Grouped Analysis"]
+ F --> G["Custom Aggregation Functions"]
+ G --> H["Transform & Row-Level Comparison"]
+ H --> I["Visualisation Concepts"]
 ```
 
 ## What I Practised & Learned
 
-I started with a customer dataset containing inconsistent names, phone-number formats, missing entries, and mixed-case customer types. I used Pandas string methods to standardise names and phone numbers, and regular expressions to extract six-digit PIN codes and split email addresses into usernames and domains. I then moved into GroupBy exercises using student, department, retail, restaurant, hospital-billing, and salesperson examples.
+I started with a customer dataset containing inconsistent names, phone-number formats, missing entries, and mixed-case customer types. I used Pandas string methods to standardise names and phone numbers, and regular expressions to extract six-digit PIN codes and split email addresses into usernames and domains. I then moved into GroupBy exercises using student, department, retail, restaurant, hospital-billing, salesperson, and employee examples.
 
-**What I understood:** Text cleaning is often a prerequisite for reliable analysis. Values that look different—such as `regular`, `Regular`, and `REGULAR`—may represent the same category, but a grouping operation will treat them as different strings unless they are standardised. I also compared `count()` with `size()` and saw why missing values matter: `count()` excludes nulls in the selected column, while `size()` counts rows in each group.
+**What I understood:** Grouping and aggregation make it possible to turn detailed records into useful summaries. I also explored how multi-column grouping can reveal differences between categories, such as salary across departments and gender. The latest exercises extend this idea with `transform()`, which is useful when I need a department-level value—such as average or maximum salary—beside every employee's original record.
 
-**What challenged me:** Understanding what each grouped result actually counts. A summary can look neat while answering the wrong question if I choose the wrong column or ignore missing values. The notebooks introduce chart purposes—trends, comparisons, contribution, and relationships—but do not yet build a full visualisation workflow. That is a clear next area to practise.
+**What challenged me:** Choosing the right operation for the question. An aggregation produces a compact summary for each group, while `transform()` returns values aligned with the original rows. Understanding this difference helps me compare individual records against group-level benchmarks without losing the original DataFrame structure.
 
 ## Author
 
