@@ -369,14 +369,18 @@ Start with Notebook 01, then continue through Notebooks 02, 03, 04, 05, and 06. 
 
 ```mermaid
 flowchart TD
- A["Data Concepts"] --> B["Customer Data Inspection"]
- B --> C["Text Cleaning & Regex"]
- C --> D["GroupBy Fundamentals"]
- D --> E["Aggregation & Multi-Column Groups"]
- E --> F["Applied Grouped Analysis"]
- F --> G["Custom Aggregation Functions"]
- G --> H["Transform & Row-Level Comparison"]
- H --> I["Group Filtering with filter()"]\n I --> J["Custom Group Logic with apply()"]\n J --> K["Matplotlib Line, Bar & Pie Charts"]
+    A["01 · Data Concepts & Customer Data Cleaning"]
+    B["02 · GroupBy Fundamentals & Aggregation"]
+    C["03 · Applied Grouped Data Analysis"]
+    D["04 · Aggregation & Transform"]
+    E["05 · Filter, Transform & Apply"]
+    F["06 · Matplotlib Data Visualization"]
+
+    A --> B --> C --> D --> E --> F
+
+    F --> G["Line Plot"]
+    F --> H["Bar Chart"]
+    F --> I["Pie Chart"]
 ```
 
 ## What I Practised & Learned
