@@ -5,17 +5,17 @@
   &nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas" width="64">
   &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" width="64">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" width="64">\n  &nbsp;&nbsp;\n  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib" width="64">
 </p>
 
 <p align="center">
-  <strong>A hands-on Python and Pandas workspace for data preparation, grouping, aggregation, transformation, and practical data analysis.</strong>
+  <strong>A hands-on Python data-analysis workspace covering Pandas data preparation, GroupBy operations, and Matplotlib visualisation.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white" alt="Pandas">
-  <img src="https://img.shields.io/badge/NumPy-Scientific%20Python-013243?logo=numpy&logoColor=white" alt="NumPy">
+  <img src="https://img.shields.io/badge/NumPy-Scientific%20Python-013243?logo=numpy&logoColor=white" alt="NumPy">\n  <img src="https://img.shields.io/badge/Matplotlib-Data%20Visualization-11557C?logo=plotly&logoColor=white" alt="Matplotlib">
   <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
   <img src="https://img.shields.io/badge/Google%20Colab-Compatible-F9AB00?logo=googlecolab&logoColor=white" alt="Google Colab">
 </p>
@@ -32,15 +32,15 @@ The repository follows a progressive learning path:
 2. Clean and standardise customer information using Pandas string operations and regular expressions.
 3. Learn how `groupby()` divides records into groups and how aggregation functions summarise those groups.
 4. Apply grouped analysis to student performance, retail sales, restaurant ratings, hospital billing, and employee data.
-5. Use custom aggregation functions and `transform()` to bring group-level calculations back into the original DataFrame.
+5. Use custom aggregation functions and `transform()` to bring group-level calculations back into the original DataFrame.\n6. Visualise data with Matplotlib using line plots, bar charts, and pie charts.
 
 The notebooks use small, self-contained example datasets so that each operation and its output can be inspected easily.
 
-> **Repository scope:** The current notebooks cover data concepts, customer-data cleaning, GroupBy, aggregation, filtering, transformation, and custom group-level analysis. Chart types are introduced conceptually in Notebook 01; dedicated chart-building and plotting exercises can be added in a future update.
+> **Repository scope:** The notebooks cover customer-data cleaning, Pandas GroupBy and aggregation, filtering, transformation, custom group-level analysis, and practical Matplotlib charts.
 
 ## Notebooks
 
-This repository currently contains **5 Jupyter notebooks**. Open each notebook using the links below.
+This repository currently contains **6 Jupyter notebooks**. Open each notebook using the links below.
 
 1. **[01 — Customer Data Cleaning and Analytics](./01_Customer_Data_Cleaning_and_Analytic.ipynb)**  
    Data types and visualisation fundamentals, customer-data inspection, text cleaning, phone-number cleanup, PIN-code extraction, email username/domain extraction, and filtering.
@@ -59,7 +59,7 @@ This repository currently contains **5 Jupyter notebooks**. Open each notebook u
 5. **[05 — Pandas GroupBy, Filter, Transform and Apply](./05_Pandas_GroupBy_Filter_Transform_Apply.ipynb)**  
    Filtering complete groups using employee-count, average-salary, total-salary, and average-marks conditions; adding department employee counts with `transform()`; and using `apply()` with custom functions to identify the highest- and lowest-paid employees and calculate department scores.
 
-All five notebook links above match the files present in the repository root.
+6. **[06 — Matplotlib Data Visualization Basics](./06_Matplotlib_Data_Visualization_Basics.ipynb)**  \n   Creating line plots for student marks and monthly sales, answering sales-trend questions, comparing product sales with a bar chart, and showing daily activity distribution with a pie chart and percentage labels.\n\nAll six notebook links above match the files present in the repository root.
 
 ## Learning Roadmap
 
@@ -216,7 +216,7 @@ This notebook builds on the previous GroupBy exercises and introduces group-leve
 - Calculating a department score from average salary and average performance
 - Applying a custom function separately to each grouped DataFrame
 
-## Core Pandas Methods Practised
+### 06 — Matplotlib Data Visualization Basics\n\nThis notebook introduces practical chart creation with Matplotlib using small example datasets.\n\n**Basic calculations and line plots**\n- Calculating total, highest, lowest, and average student marks with Python's built-in functions\n- Creating a line plot of student marks with `plt.plot()`\n- Plotting monthly sales and displaying the chart with `plt.show()`\n- Answering questions about sales increases, decreases, and the month with the highest sales\n\n**Bar chart**\n- Comparing product-wise sales for Laptop, Mobile, Tablet, and Watch\n- Adding a chart title and axis labels with `plt.title()`, `plt.xlabel()`, and `plt.ylabel()`\n\n**Pie chart**\n- Visualising the daily distribution of activities such as study, sleep, sports, entertainment, and other activities\n- Displaying activity labels and percentage values with `autopct`\n\n## Core Pandas Methods Practised
 
 | Method / operation | Purpose |
 |:--|:--|
@@ -231,7 +231,7 @@ This notebook builds on the previous GroupBy exercises and introduces group-leve
 | `nunique()` | Count distinct values |
 | `value_counts()` | Count occurrences of values |
 | `agg()` | Apply one or more aggregation functions |
-| `transform()` | Return group-level calculations aligned to original rows |\n| `filter()` | Keep or remove complete groups based on a condition |\n| `apply()` | Apply a custom function to each group |
+| `transform()` | Return group-level calculations aligned to original rows |\n| `filter()` | Keep or remove complete groups based on a condition |\n| `apply()` | Apply a custom function to each group |\n\n## Matplotlib Functions Practised\n\n| Function | Purpose |\n|:--|:--|\n| `plt.plot()` | Create a line plot |\n| `plt.bar()` | Create a bar chart |\n| `plt.pie()` | Create a pie chart |\n| `plt.title()` | Add a chart title |\n| `plt.xlabel()` / `plt.ylabel()` | Label chart axes |\n| `plt.show()` | Display a chart |
 | `idxmax()` | Return the index of the maximum value |
 | `describe()` | Generate descriptive statistics |
 | `reset_index()` | Convert grouped index levels into columns |
@@ -336,7 +336,7 @@ source .venv/bin/activate
 ### 3. Install dependencies
 
 ```bash
-pip install pandas numpy jupyter
+pip install pandas numpy matplotlib jupyter
 ```
 
 ### 4. Launch Jupyter Notebook
@@ -349,13 +349,13 @@ You can also upload or open the notebooks in [Google Colab](https://colab.resear
 
 ### 5. Work through the notebooks in order
 
-Start with Notebook 01, then continue through Notebooks 02, 03, 04, and 05. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
+Start with Notebook 01, then continue through Notebooks 02, 03, 04, 05, and 06. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
 
 ## Tools and Technologies
 
 - **Python** — programming language used for the exercises
 - **Pandas** — DataFrames, text processing, grouping, aggregation, and transformation
-- **NumPy** — imported in selected notebooks as part of the Python data-analysis workflow
+- **NumPy** — imported in selected notebooks as part of the Python data-analysis workflow\n- **Matplotlib** — creating line plots, bar charts, and pie charts
 - **Jupyter Notebook** — interactive development environment
 - **Google Colab** — cloud-based notebook environment
 
@@ -376,16 +376,16 @@ flowchart TD
  E --> F["Applied Grouped Analysis"]
  F --> G["Custom Aggregation Functions"]
  G --> H["Transform & Row-Level Comparison"]
- H --> I["Group Filtering with filter()"]\n I --> J["Custom Group Logic with apply()"]\n J --> K["Visualisation Concepts"]
+ H --> I["Group Filtering with filter()"]\n I --> J["Custom Group Logic with apply()"]\n J --> K["Matplotlib Line, Bar & Pie Charts"]
 ```
 
 ## What I Practised & Learned
 
-I started with a customer dataset containing inconsistent names, phone-number formats, missing entries, and mixed-case customer types. I used Pandas string methods to standardise names and phone numbers, and regular expressions to extract six-digit PIN codes and split email addresses into usernames and domains. I then moved into GroupBy exercises using student, department, retail, restaurant, hospital-billing, salesperson, and employee examples.
+I started with a customer dataset containing inconsistent names, phone-number formats, missing entries, and mixed-case customer types. I used Pandas string methods to standardise names and phone numbers, and regular expressions to extract six-digit PIN codes and split email addresses into usernames and domains. I then moved into GroupBy exercises using student, department, retail, restaurant, hospital-billing, salesperson, and employee examples. Finally, I used Matplotlib to plot student marks and monthly sales, compare product sales with a bar chart, and visualise daily activity distribution with a pie chart.
 
 **What I understood:** Grouping and aggregation make it possible to turn detailed records into useful summaries. I also explored how multi-column grouping can reveal differences between categories, such as salary across departments and gender. The later exercises extend this idea with `transform()`, `filter()`, and `apply()`: I used `transform()` to add group-level values beside original records, `filter()` to retain groups that meet business conditions, and `apply()` to run custom employee-selection and department-scoring functions.
 
-**What challenged me:** Choosing the right operation for the question. An aggregation produces a compact summary for each group, `transform()` returns values aligned with the original rows, `filter()` retains complete groups that satisfy a condition, and `apply()` supports custom group-level logic. Understanding this difference helps me compare individual records against group-level benchmarks without losing the original DataFrame structure.
+**What challenged me:** Choosing the right operation for the question. An aggregation produces a compact summary for each group, `transform()` returns values aligned with the original rows, `filter()` retains complete groups that satisfy a condition, and `apply()` supports custom group-level logic. The Matplotlib notebook extends the workflow from analysing data to communicating patterns visually through line, bar, and pie charts. Understanding this difference helps me compare individual records against group-level benchmarks without losing the original DataFrame structure.
 
 ## Author
 
