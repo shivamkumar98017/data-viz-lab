@@ -36,11 +36,11 @@ The repository follows a progressive learning path:
 
 The notebooks use small, self-contained example datasets so that each operation and its output can be inspected easily.
 
-> **Repository scope:** The current notebooks cover data concepts, customer-data cleaning, GroupBy, aggregation, and transformation. Chart types are introduced conceptually in Notebook 01; dedicated chart-building and plotting exercises can be added in a future update.
+> **Repository scope:** The current notebooks cover data concepts, customer-data cleaning, GroupBy, aggregation, filtering, transformation, and custom group-level analysis. Chart types are introduced conceptually in Notebook 01; dedicated chart-building and plotting exercises can be added in a future update.
 
 ## Notebooks
 
-This repository currently contains **4 Jupyter notebooks**. Open each notebook using the links below.
+This repository currently contains **5 Jupyter notebooks**. Open each notebook using the links below.
 
 1. **[01 — Customer Data Cleaning and Analytics](./01_Customer_Data_Cleaning_and_Analytic.ipynb)**  
    Data types and visualisation fundamentals, customer-data inspection, text cleaning, phone-number cleanup, PIN-code extraction, email username/domain extraction, and filtering.
@@ -54,7 +54,12 @@ This repository currently contains **4 Jupyter notebooks**. Open each notebook u
 4. **[04 — Pandas GroupBy, Aggregation and Transform](./04_Pandas_GroupBy_Aggregation_Transform.ipynb)**  
    Employee and department analysis, gender-wise salary comparisons, custom aggregation functions, percentage differences, identifying top-performing employees, and using `transform()` to add department-level statistics to original employee records.
 
-All four notebook links above match the files present in the repository root.
+
+
+5. **[05 — Pandas GroupBy, Filter, Transform and Apply](./05_Pandas_GroupBy_Filter_Transform_Apply.ipynb)**  
+   Filtering complete groups using employee-count, average-salary, total-salary, and average-marks conditions; adding department employee counts with `transform()`; and using `apply()` with custom functions to identify the highest- and lowest-paid employees and calculate department scores.
+
+All five notebook links above match the files present in the repository root.
 
 ## Learning Roadmap
 
@@ -189,6 +194,28 @@ This notebook builds on the earlier GroupBy exercises and focuses on more analyt
 - Calculating each employee's salary difference from the department average
 - Calculating how far each employee's salary is from the department's highest salary
 
+### 05 — Pandas GroupBy, Filter, Transform and Apply
+
+This notebook builds on the previous GroupBy exercises and introduces group-level filtering, row-aligned transformations, and custom functions applied to each group.
+
+**Group-level filtering with `filter()`**
+- Keeping departments with at least three employees
+- Filtering departments where average salary is above ₹50,000
+- Filtering departments where total salary is above ₹1,00,000
+- Filtering student branches where average marks are above 75
+- Understanding that `filter()` keeps or removes entire groups based on a condition
+
+**Group-level transformation with `transform()`**
+- Counting employees in each department
+- Adding the department employee count to every employee's original row
+- Understanding how transformed results stay aligned with the original DataFrame
+
+**Custom group operations with `apply()`**
+- Finding the highest-paid employee in each department
+- Defining a custom function to return the lowest-paid employee in each department
+- Calculating a department score from average salary and average performance
+- Applying a custom function separately to each grouped DataFrame
+
 ## Core Pandas Methods Practised
 
 | Method / operation | Purpose |
@@ -204,7 +231,7 @@ This notebook builds on the earlier GroupBy exercises and focuses on more analyt
 | `nunique()` | Count distinct values |
 | `value_counts()` | Count occurrences of values |
 | `agg()` | Apply one or more aggregation functions |
-| `transform()` | Return group-level calculations aligned to original rows |
+| `transform()` | Return group-level calculations aligned to original rows |\n| `filter()` | Keep or remove complete groups based on a condition |\n| `apply()` | Apply a custom function to each group |
 | `idxmax()` | Return the index of the maximum value |
 | `describe()` | Generate descriptive statistics |
 | `reset_index()` | Convert grouped index levels into columns |
@@ -322,7 +349,7 @@ You can also upload or open the notebooks in [Google Colab](https://colab.resear
 
 ### 5. Work through the notebooks in order
 
-Start with Notebook 01, then continue through Notebooks 02, 03, and 04. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
+Start with Notebook 01, then continue through Notebooks 02, 03, 04, and 05. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
 
 ## Tools and Technologies
 
@@ -349,16 +376,16 @@ flowchart TD
  E --> F["Applied Grouped Analysis"]
  F --> G["Custom Aggregation Functions"]
  G --> H["Transform & Row-Level Comparison"]
- H --> I["Visualisation Concepts"]
+ H --> I["Group Filtering with filter()"]\n I --> J["Custom Group Logic with apply()"]\n J --> K["Visualisation Concepts"]
 ```
 
 ## What I Practised & Learned
 
 I started with a customer dataset containing inconsistent names, phone-number formats, missing entries, and mixed-case customer types. I used Pandas string methods to standardise names and phone numbers, and regular expressions to extract six-digit PIN codes and split email addresses into usernames and domains. I then moved into GroupBy exercises using student, department, retail, restaurant, hospital-billing, salesperson, and employee examples.
 
-**What I understood:** Grouping and aggregation make it possible to turn detailed records into useful summaries. I also explored how multi-column grouping can reveal differences between categories, such as salary across departments and gender. The latest exercises extend this idea with `transform()`, which is useful when I need a department-level value—such as average or maximum salary—beside every employee's original record.
+**What I understood:** Grouping and aggregation make it possible to turn detailed records into useful summaries. I also explored how multi-column grouping can reveal differences between categories, such as salary across departments and gender. The later exercises extend this idea with `transform()`, `filter()`, and `apply()`: I used `transform()` to add group-level values beside original records, `filter()` to retain groups that meet business conditions, and `apply()` to run custom employee-selection and department-scoring functions.
 
-**What challenged me:** Choosing the right operation for the question. An aggregation produces a compact summary for each group, while `transform()` returns values aligned with the original rows. Understanding this difference helps me compare individual records against group-level benchmarks without losing the original DataFrame structure.
+**What challenged me:** Choosing the right operation for the question. An aggregation produces a compact summary for each group, `transform()` returns values aligned with the original rows, `filter()` retains complete groups that satisfy a condition, and `apply()` supports custom group-level logic. Understanding this difference helps me compare individual records against group-level benchmarks without losing the original DataFrame structure.
 
 ## Author
 
