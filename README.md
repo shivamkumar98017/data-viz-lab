@@ -32,15 +32,15 @@ The repository follows a progressive learning path:
 2. Clean and standardise customer information using Pandas string operations and regular expressions.
 3. Learn how `groupby()` divides records into groups and how aggregation functions summarise those groups.
 4. Apply grouped analysis to student performance, retail sales, restaurant ratings, hospital billing, and employee data.
-5. Use custom aggregation functions and `transform()` to bring group-level calculations back into the original DataFrame.\n6. Visualise data with Matplotlib using line plots, bar charts, and pie charts.
+5. Use custom aggregation functions and `transform()` to bring group-level calculations back into the original DataFrame.\n6. Visualise data with Matplotlib using line plots, bar charts, and pie charts.\n7. Extend charting skills with histograms, multiple-line plots, chart styling, legends, grid lines, and axis limits.
 
 The notebooks use small, self-contained example datasets so that each operation and its output can be inspected easily.
 
-> **Repository scope:** The notebooks cover customer-data cleaning, Pandas GroupBy and aggregation, filtering, transformation, custom group-level analysis, and practical Matplotlib charts.
+> **Repository scope:** The notebooks cover customer-data cleaning, Pandas GroupBy and aggregation, filtering, transformation, custom group-level analysis, and progressive Matplotlib visualisation from basic charts to chart customisation.
 
 ## Notebooks
 
-This repository currently contains **6 Jupyter notebooks**. Open each notebook using the links below.
+This repository currently contains **7 Jupyter notebooks**. Open each notebook using the links below.
 
 1. **[01 — Customer Data Cleaning and Analytics](./01_Customer_Data_Cleaning_and_Analytic.ipynb)**  
    Data types and visualisation fundamentals, customer-data inspection, text cleaning, phone-number cleanup, PIN-code extraction, email username/domain extraction, and filtering.
@@ -220,7 +220,29 @@ This notebook builds on the previous GroupBy exercises and introduces group-leve
 - Calculating a department score from average salary and average performance
 - Applying a custom function separately to each grouped DataFrame
 
-### 06 — Matplotlib Data Visualization Basics\n\nThis notebook introduces practical chart creation with Matplotlib using small example datasets.\n\n**Basic calculations and line plots**\n- Calculating total, highest, lowest, and average student marks with Python's built-in functions\n- Creating a line plot of student marks with `plt.plot()`\n- Plotting monthly sales and displaying the chart with `plt.show()`\n- Answering questions about sales increases, decreases, and the month with the highest sales\n\n**Bar chart**\n- Comparing product-wise sales for Laptop, Mobile, Tablet, and Watch\n- Adding a chart title and axis labels with `plt.title()`, `plt.xlabel()`, and `plt.ylabel()`\n\n**Pie chart**\n- Visualising the daily distribution of activities such as study, sleep, sports, entertainment, and other activities\n- Displaying activity labels and percentage values with `autopct`\n\n## Core Pandas Methods Practised
+### 06 — Matplotlib Data Visualization Basics\n\nThis notebook introduces practical chart creation with Matplotlib using small example datasets.\n\n**Basic calculations and line plots**\n- Calculating total, highest, lowest, and average student marks with Python's built-in functions\n- Creating a line plot of student marks with `plt.plot()`\n- Plotting monthly sales and displaying the chart with `plt.show()`\n- Answering questions about sales increases, decreases, and the month with the highest sales\n\n**Bar chart**\n- Comparing product-wise sales for Laptop, Mobile, Tablet, and Watch\n- Adding a chart title and axis labels with `plt.title()`, `plt.xlabel()`, and `plt.ylabel()`\n\n**Pie chart**\n- Visualising the daily distribution of activities such as study, sleep, sports, entertainment, and other activities\n- Displaying activity labels and percentage values with `autopct`\n\n### 07 — Matplotlib Charts and Customization
+
+This notebook extends the previous Matplotlib exercises with additional chart types, practical datasets, and visual styling options.
+
+**Histogram and student performance**
+- Displaying the distribution of student marks with `plt.hist()`
+- Calculating the highest and average student marks
+- Comparing student marks with a bar chart
+
+**Temperature and expense analysis**
+- Calculating the highest, lowest, and average weekly temperatures
+- Visualising weekly temperature data with line and bar charts
+- Calculating total monthly expenses and identifying the highest expense category
+- Showing expense proportions with a pie chart and percentage labels
+
+**Sales trends and chart customisation**
+- Plotting monthly sales trends and displaying grid lines
+- Customising line colours, circular and diamond markers, and solid or dashed line styles
+- Comparing laptop and mobile sales using multiple line plots, labels, and a legend
+- Using `plt.grid()` to improve chart readability
+- Adjusting the y-axis range with `plt.ylim()` and observing how axis limits affect visual interpretation
+
+## Core Pandas Methods Practised
 
 | Method / operation | Purpose |
 |:--|:--|
@@ -235,18 +257,7 @@ This notebook builds on the previous GroupBy exercises and introduces group-leve
 | `nunique()` | Count distinct values |
 | `value_counts()` | Count occurrences of values |
 | `agg()` | Apply one or more aggregation functions |
-| `transform()` | Return group-level calculations aligned to original rows |\n| `filter()` | Keep or remove complete groups based on a condition |\n| `apply()` | Apply a custom function to each group |\n\n## Matplotlib Functions Practised\n\n| Function | Purpose |\n|:--|:--|\n| `plt.plot()` | Create a line plot |\n| `plt.bar()` | Create a bar chart |\n| `plt.pie()` | Create a pie chart |\n| `plt.title()` | Add a chart title |\n| `plt.xlabel()` / `plt.ylabel()` | Label chart axes |\n| `plt.show()` | Display a chart |
-| `idxmax()` | Return the index of the maximum value |
-| `describe()` | Generate descriptive statistics |
-| `reset_index()` | Convert grouped index levels into columns |
-| `round()` | Round numeric results |
-| `loc[]` | Select rows and columns by label |
-| `str.strip()` / `str.title()` | Clean and standardise text |
-| `str.replace()` | Replace unwanted characters |
-| `str.extract()` | Extract text using regular expressions |
-| `str.contains()` | Check whether text contains a pattern |
-
-## Example Code
+| `transform()` | Return group-level calculations aligned to original rows |\n| `filter()` | Keep or remove complete groups based on a condition |\n| `apply()` | Apply a custom function to each group |\n\n## Matplotlib Functions Practised\n\n| Function / parameter | Purpose |\n|:--|:--|\n| `plt.hist()` | Create a histogram to inspect a distribution |\n| `plt.plot()` | Create a line plot |\n| `plt.bar()` | Create a bar chart |\n| `plt.pie()` | Create a pie chart |\n| `plt.title()` | Add a chart title |\n| `plt.xlabel()` / `plt.ylabel()` | Label chart axes |\n| `plt.legend()` | Identify multiple plotted data series |\n| `plt.grid()` | Display chart grid lines |\n| `plt.ylim()` | Set the y-axis limits |\n| `plt.show()` | Display a chart |\n| `marker` / `linestyle` / `color` | Customise line appearance |\n\n## Example Code
 
 ### Clean customer text and extract email information
 
@@ -353,7 +364,7 @@ You can also upload or open the notebooks in [Google Colab](https://colab.resear
 
 ### 5. Work through the notebooks in order
 
-Start with Notebook 01, then continue through Notebooks 02, 03, 04, 05, and 06. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
+Start with Notebook 01, then continue through Notebooks 02, 03, 04, 05, 06, and 07. Run cells in sequence, inspect the outputs, modify the example data, and try answering the exercises independently.
 
 ## Tools and Technologies
 
@@ -391,7 +402,7 @@ flowchart TD
 
 ## What I Practised & Learned
 
-I started with a customer dataset containing inconsistent names, phone-number formats, missing entries, and mixed-case customer types. I used Pandas string methods to standardise names and phone numbers, and regular expressions to extract six-digit PIN codes and split email addresses into usernames and domains. I then moved into GroupBy exercises using student, department, retail, restaurant, hospital-billing, salesperson, and employee examples. Finally, I used Matplotlib to plot student marks and monthly sales, compare product sales with a bar chart, and visualise daily activity distribution with a pie chart.
+I started with a customer dataset containing inconsistent names, phone-number formats, missing entries, and mixed-case customer types. I used Pandas string methods to standardise names and phone numbers, and regular expressions to extract six-digit PIN codes and split email addresses into usernames and domains. I then moved into GroupBy exercises using student, department, retail, restaurant, hospital-billing, salesperson, and employee examples. Finally, I used Matplotlib to plot student marks and monthly sales, compare product sales with a bar chart, and visualise daily activity distribution with a pie chart. In Notebook 07, I extended this practice with histograms, weekly temperature charts, monthly expense breakdowns, multiple-line product-sales comparisons, and chart customisation using colours, markers, line styles, legends, grid lines, and y-axis limits.
 
 **What I understood:** Grouping and aggregation make it possible to turn detailed records into useful summaries. I also explored how multi-column grouping can reveal differences between categories, such as salary across departments and gender. The later exercises extend this idea with `transform()`, `filter()`, and `apply()`: I used `transform()` to add group-level values beside original records, `filter()` to retain groups that meet business conditions, and `apply()` to run custom employee-selection and department-scoring functions.
 
