@@ -59,7 +59,11 @@ This repository currently contains **6 Jupyter notebooks**. Open each notebook u
 5. **[05 — Pandas GroupBy, Filter, Transform and Apply](./05_Pandas_GroupBy_Filter_Transform_Apply.ipynb)**  
    Filtering complete groups using employee-count, average-salary, total-salary, and average-marks conditions; adding department employee counts with `transform()`; and using `apply()` with custom functions to identify the highest- and lowest-paid employees and calculate department scores.
 
-6. **[06 — Matplotlib Data Visualization Basics](./06_Matplotlib_Data_Visualization_Basics.ipynb)**  \n   Creating line plots for student marks and monthly sales, answering sales-trend questions, comparing product sales with a bar chart, and showing daily activity distribution with a pie chart and percentage labels.\n\nAll six notebook links above match the files present in the repository root.
+6. **[06 — Matplotlib Data Visualization Basics](./06_Matplotlib_Data_Visualization_Basics.ipynb)**  
+   Creating line plots for student marks and monthly sales, answering sales-trend questions, comparing product sales with a bar chart, and showing daily activity distribution with a pie chart and percentage labels.
+
+7. **[07 — Matplotlib Charts and Customization](./07_Matplotlib_Charts_and_Customization.ipynb)**  
+   Practising histograms, student-performance bar charts, weekly temperature line and bar charts, monthly-expense pie charts, sales-trend plots, custom colours, circular and diamond markers, solid and dashed line styles, multiple product-sales lines with legends, grid lines, and y-axis limits.
 
 ## Learning Roadmap
 
@@ -369,18 +373,20 @@ Start with Notebook 01, then continue through Notebooks 02, 03, 04, 05, and 06. 
 
 ```mermaid
 flowchart TD
-    A["01 · Data Concepts & Customer Data Cleaning"]
-    B["02 · GroupBy Fundamentals & Aggregation"]
-    C["03 · Applied Grouped Data Analysis"]
+    A["01 · Customer Data Cleaning"]
+    B["02 · GroupBy & Aggregation"]
+    C["03 · Applied Grouped Analysis"]
     D["04 · Aggregation & Transform"]
     E["05 · Filter, Transform & Apply"]
-    F["06 · Matplotlib Data Visualization"]
+    F["06 · Matplotlib Visualization Basics"]
+    G["07 · Matplotlib Charts & Customization"]
 
-    A --> B --> C --> D --> E --> F
+    A --> B --> C --> D --> E --> F --> G
 
-    F --> G["Line Plot"]
-    F --> H["Bar Chart"]
-    F --> I["Pie Chart"]
+    G --> H["Histogram"]
+    G --> I["Line & Multiple-Line Plots"]
+    G --> J["Bar & Pie Charts"]
+    G --> K["Markers, Line Styles, Grid & Axis Limits"]
 ```
 
 ## What I Practised & Learned
