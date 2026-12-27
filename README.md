@@ -43,7 +43,7 @@
 This repository focuses on two practical skills used constantly in data work:
 
 1. **Grouped analysis** with Pandas (`groupby`, `agg`, `transform`, `filter`, `apply`)
-2. **Data visualisation** with Matplotlib (line, bar, pie, histogram + styling)
+2. **Data visualisation** with Matplotlib (line, bar, pie, histogram, scatter, box plots + styling)
 
 Notebooks use small, self-contained datasets so every operation and result can be inspected easily.
 
@@ -56,7 +56,8 @@ After completing this repository, a learner will be able to:
 - Clean and standardise text columns (names, phones, emails, PIN codes)
 - Split data into groups and compute meaningful summaries
 - Use `transform()`, `filter()`, and `apply()` for group-level logic
-- Build clear line, bar, pie, and histogram charts
+- Build clear line, bar, pie, histogram, scatter, and box plots
+- Explore distributions, compare categories, and visualise relationships between variables
 - Style charts with titles, labels, legends, markers, and grid lines
 
 ---
@@ -72,6 +73,7 @@ After completing this repository, a learner will be able to:
 | 05 | `05_Pandas_GroupBy_Filter_Transform_Apply.ipynb` | `filter()`, `transform()`, `apply()` |
 | 06 | `06_Matplotlib_Data_Visualization_Basics.ipynb` | Line, bar, and pie charts |
 | 07 | `07_Matplotlib_Charts_and_Customization.ipynb` | Histograms, styling, multi-line plots, axis limits |
+| 08 | `08_Matplotlib_Pie_Histogram_Scatter_Box_Plots.ipynb` | Pie charts, histograms, scatter plots, box plots, distributions, outliers |
 
 ---
 
@@ -133,6 +135,7 @@ flowchart TD
  D --> E["Filter, Transform, Apply"]
  E --> F["Matplotlib Basics"]
  F --> G["Chart Customisation"]
+ G --> H["Pie, Histogram, Scatter & Box Plots"]
 ```
 
 ---
@@ -141,7 +144,7 @@ flowchart TD
 
 I practised cleaning customer text fields, extracting structured information from strings, and answering business-style questions with GroupBy. I also worked with `transform()` to add group-level statistics back to the original rows, and used Matplotlib to build and style basic charts.
 
-**What I understood:** Grouping decides the *grain* of the answer. Aggregation answers a group-level question; `transform()` keeps the original row count while attaching group-level values. Charts communicate the same analysis more clearly when titles, labels, and simple styling are consistent.
+**What I understood:** Grouping decides the *grain* of the answer. Aggregation answers a group-level question; `transform()` keeps the original row count while attaching group-level values. Charts communicate the same analysis more clearly when titles, labels, and simple styling are consistent. I also practised pie charts for category proportions, histograms for frequency distributions, scatter plots for relationships, and box plots for spread and outlier exploration.
 
 **What challenged me:** Choosing the right grouping columns and deciding when to use `agg()` versus `transform()`. I also needed to verify chart axis ranges and labels so the visual matched the numbers.
 
