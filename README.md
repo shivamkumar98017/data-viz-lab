@@ -62,6 +62,23 @@ After completing this repository, a learner will be able to:
 
 ---
 
+## Choosing the Right Chart
+
+A useful chart depends on the question you want to answer. Use this guide to select a suitable visualisation for common data analysis requirements.
+
+| Requirement | What are we trying to understand? | Chart |
+|-------------|-----------------------------------|-------|
+| Monthly revenue | Change over time | Line chart |
+| Product sales | Category comparison | Bar chart |
+| Revenue contribution | Proportions | Pie chart |
+| Customer ages | Numerical distribution | Histogram |
+| Price vs demand | Relationship between variables | Scatter plot |
+| Employee salaries | Distribution and outliers | Box plot |
+
+**Quick tip:** First identify the purpose of your analysis — trend, comparison, proportion, distribution, relationship, or outliers — then choose the chart that communicates it most clearly.
+
+---
+
 ## Topics Covered
 
 | # | Notebook | Focus |
