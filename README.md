@@ -175,19 +175,19 @@ The repository follows this learning progression:
 
 ```mermaid
 flowchart TB
-    subgraph ROW1["Pandas — Data Preparation and Grouped Analysis"]
+    subgraph ROW1["Line 1 — Pandas"]
         direction LR
-        A["Customer Data Cleaning"] --> B["GroupBy Fundamentals"]
-        B --> C["Applied Grouped Analysis"]
-        C --> D["Aggregation and Transform"]
-        D --> E["Filter, Transform and Apply"]
+        A["01 · Customer Data Cleaning"] --> B["02 · GroupBy Fundamentals"]
+        B --> C["03 · Applied Grouped Analysis"]
+        C --> D["04 · Aggregation and Transform"]
+        D --> E["05 · Filter, Transform and Apply"]
     end
 
-    subgraph ROW2["Matplotlib — Data Visualisation"]
-        direction LR
-        F["Matplotlib Basics"] --> G["Charts and Customisation"]
-        G --> H["Pie, Histogram, Scatter and Box Plots"]
-        H --> I["Applied Charts, Figure Size and Subplots"]
+    subgraph ROW2["Line 2 — Matplotlib"]
+        direction RL
+        F["06 · Matplotlib Basics"] --> G["07 · Charts and Customisation"]
+        G --> H["08 · Pie, Histogram, Scatter and Box Plots"]
+        H --> I["09 · Applied Charts, Figure Size and Subplots"]
     end
 
     E --> F
