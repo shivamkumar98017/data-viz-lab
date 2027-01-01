@@ -33,22 +33,6 @@
 
 ---
 
-## Contents
-
-- [Overview](#overview)
-- [Learning Objectives](#learning-objectives)
-- [Notebook Roadmap](#notebook-roadmap)
-- [Chart Selection Guide](#chart-selection-guide)
-- [Setup & Usage](#setup--usage)
-- [Prerequisites](#prerequisites)
-- [Tools & Libraries](#tools--libraries)
-- [Learning Map](#learning-map)
-- [Practice Reflection](#practice-reflection)
-- [Author](#author)
-- [Related Repositories](#related-repositories)
-
----
-
 ## Overview
 
 **Data Viz Lab** is a practical learning repository built around Python-based data analysis and visualisation. It brings together exercises using **Pandas** and **Matplotlib**, progressing from customer-data cleaning and GroupBy operations to chart creation and applied visualisation.
