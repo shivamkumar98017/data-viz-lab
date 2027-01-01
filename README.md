@@ -174,7 +174,7 @@ A learner will find the notebooks easier with:
 The repository follows this learning progression:
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Customer Data Cleaning"] --> B["GroupBy Fundamentals"]
     B --> C["Applied Grouped Analysis"]
     C --> D["Aggregation and Transform"]
