@@ -91,6 +91,7 @@ A useful chart depends on the question you want to answer. Use this guide to sel
 | 06 | `06_Matplotlib_Data_Visualization_Basics.ipynb` | Line, bar, and pie charts |
 | 07 | `07_Matplotlib_Charts_and_Customization.ipynb` | Histograms, styling, multi-line plots, axis limits |
 | 08 | `08_Matplotlib_Pie_Histogram_Scatter_Box_Plots.ipynb` | Pie charts, histograms, scatter plots, box plots, distributions, outliers |
+| 09 | `09_Matplotlib_Applied_Visualization_and_Subplots.ipynb` | Applied charts for student marks, study hours, branch counts, monthly sales, employee distribution, and expenses; figure sizing and subplots |
 
 ---
 
@@ -153,6 +154,7 @@ flowchart TD
  E --> F["Matplotlib Basics"]
  F --> G["Chart Customisation"]
  G --> H["Pie, Histogram, Scatter & Box Plots"]
+ H --> I["Applied Visualisation, Figure Size & Subplots"]
 ```
 
 ---
@@ -164,6 +166,8 @@ I practised cleaning customer text fields, extracting structured information fro
 **What I understood:** Grouping decides the *grain* of the answer. Aggregation answers a group-level question; `transform()` keeps the original row count while attaching group-level values. Charts communicate the same analysis more clearly when titles, labels, and simple styling are consistent. I also practised pie charts for category proportions, histograms for frequency distributions, scatter plots for relationships, and box plots for spread and outlier exploration.
 
 **What challenged me:** Choosing the right grouping columns and deciding when to use `agg()` versus `transform()`. I also needed to verify chart axis ranges and labels so the visual matched the numbers.
+
+In the latest applied visualisation practice, I created charts for student-wise marks, the relationship between study hours and marks, branch-wise student counts, monthly sales, department-wise employee distribution, and monthly expenses. I also explored how `figsize` changes chart dimensions and how `plt.subplots()` can place multiple charts in one figure.
 
 ---
 
