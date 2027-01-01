@@ -174,15 +174,23 @@ A learner will find the notebooks easier with:
 The repository follows this learning progression:
 
 ```mermaid
-flowchart LR
-    A["Customer Data Cleaning"] --> B["GroupBy Fundamentals"]
-    B --> C["Applied Grouped Analysis"]
-    C --> D["Aggregation and Transform"]
-    D --> E["Filter, Transform and Apply"]
-    E --> F["Matplotlib Basics"]
-    F --> G["Charts and Customisation"]
-    G --> H["Pie, Histogram, Scatter and Box Plots"]
-    H --> I["Applied Charts, Figure Size and Subplots"]
+flowchart TB
+    subgraph ROW1["Pandas — Data Preparation and Grouped Analysis"]
+        direction LR
+        A["Customer Data Cleaning"] --> B["GroupBy Fundamentals"]
+        B --> C["Applied Grouped Analysis"]
+        C --> D["Aggregation and Transform"]
+        D --> E["Filter, Transform and Apply"]
+    end
+
+    subgraph ROW2["Matplotlib — Data Visualisation"]
+        direction LR
+        F["Matplotlib Basics"] --> G["Charts and Customisation"]
+        G --> H["Pie, Histogram, Scatter and Box Plots"]
+        H --> I["Applied Charts, Figure Size and Subplots"]
+    end
+
+    E --> F
 ```
 
 ---
