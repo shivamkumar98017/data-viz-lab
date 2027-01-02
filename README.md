@@ -103,6 +103,19 @@ Choosing a chart starts with identifying the question behind the data.
 
 ---
 
+## Pyplot vs Object-Oriented Approach
+
+Matplotlib supports both the Pyplot interface and the object-oriented interface. The table below shows the equivalent commands used for common plotting tasks.
+
+| Pyplot Approach | Object-Oriented Approach |
+|---|---|
+| `plt.plot()` | `ax.plot()` |
+| `plt.title()` | `ax.set_title()` |
+| `plt.xlabel()` | `ax.set_xlabel()` |
+| `plt.ylabel()` | `ax.set_ylabel()` |
+| `plt.grid()` | `ax.grid()` |
+
+
 ## Setup & Usage
 
 You can run these notebooks locally with Jupyter or in Google Colab.
