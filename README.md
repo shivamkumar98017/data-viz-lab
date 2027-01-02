@@ -116,6 +116,21 @@ Matplotlib supports both the Pyplot interface and the object-oriented interface.
 | `plt.grid()` | `ax.grid()` |
 
 
+## Matplotlib Marker Reference
+
+Markers control the shape used to represent individual data points in a plot.
+
+| Marker | Meaning |
+|:---:|---|
+| `o` | Circle |
+| `s` | Square |
+| `^` | Triangle |
+| `*` | Star |
+| `D` | Diamond |
+| `x` | Cross |
+
+---
+
 ## Setup & Usage
 
 You can run these notebooks locally with Jupyter or in Google Colab.
